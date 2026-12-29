@@ -1,0 +1,70 @@
+{
+  "name": "dsh-blender-gltf-draco-doctor",
+  "version": "0.1.0",
+  "description": "Zero-token Blender glTF 2.0 & Draco asset pipeline auditor: flags disabled Draco compression or unapplied modifiers, destructive low Draco quantization bits, insecure http:// or GLTF_SEPARATE raw exports, undeclared required extensions or non-Y-up exports, and camera/light/unused-image bloat.",
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.mjs",
+    "client.js",
+    "cordis.patch.yml",
+    "screenshots.json",
+    "server/",
+    "assets/",
+    "README.md",
+    "LICENSE"
+  ],
+  "icon": "./assets/icon-180.png",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "blender",
+    "gltf",
+    "draco",
+    "3d-web",
+    "webgl"
+  ],
+  "author": "MeliodasYa",
+  "license": "MIT",
+  "homepage": "https://github.com/MeliodasYa/dsh-blender-gltf-draco-doctor#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MeliodasYa/dsh-blender-gltf-draco-doctor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MeliodasYa/dsh-blender-gltf-draco-doctor/issues"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "validate": "node scripts/validate.mjs",
+    "check": "npm run validate && npm test"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}
